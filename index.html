@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>アズール・ヴァンガード</title>
+<meta name="claude:search" content="ブラウザで遊べる3D空戦シューティングゲーム。7つのミッションと3段階の難易度を選び、戦闘機で夕暮れの群島を飛んで敵編隊や空中要塞を撃墜する。かんたん操作と軽量画質に対応。1人称コックピット視点と3人称視点をVキーで切り替え。3D flight combat, dogfight, jet shooter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="戦闘機で夕暮れの群島を飛ぶ、無料の3D空戦シューティング。7つのミッションと3段階の難易度、1人称と3人称の切り替えに対応。">
+<meta property="og:title" content="アズール・ヴァンガード"><meta property="og:type" content="website"><meta property="og:url" content="https://mtvmtvmtv2021-qaz.github.io/azure-vanguard/"><meta property="og:image" content="https://mtvmtvmtv2021-qaz.github.io/azure-vanguard/icon-512.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--hot:#ff5636;--ice:#a9efff;--glass:rgba(9,26,48,.50)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#17375f;color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
+.n{font-family:Oxanium,"Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+#ui{position:fixed;inset:0;pointer-events:none;padding:max(18px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));text-shadow:0 1px 8px rgba(5,20,45,.65)}
+#score{position:absolute;font-weight:800;font-size:38px;line-height:1}#combo{position:absolute;margin-top:42px;color:#ffd0a0;font-weight:700}
+#wave{text-align:center;font-weight:700}#boss{margin:6px auto 0;width:min(460px,50vw)}
+.bar{height:8px;background:rgba(5,20,45,.55);transform:skewX(-24deg);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--ice);transform-origin:left}
+#boss .bar i,#hp.low i{background:var(--hot)}
+#stat{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:230px;font-weight:700;font-size:14px}
+#stat div.r{display:flex;justify-content:space-between;margin-top:7px}#hp{height:12px}#pips{display:flex;gap:5px;margin-top:4px}#pips b{flex:1;height:16px;background:#fff;transform:skewX(-24deg)}#pips b.e{background:rgba(5,20,45,.5)}
+#msg{position:absolute;left:0;right:0;top:22%;text-align:center;font-weight:900;font-size:clamp(26px,5vw,50px);line-height:1.2;opacity:0;transition:opacity .3s}#msg small{display:block;font-size:17px;font-weight:700}#msg.on{opacity:1}
+#warn{position:absolute;left:0;right:0;top:66%;text-align:center;font-weight:900;font-size:20px;color:#fff}#warn span{background:var(--hot);padding:3px 18px}
+.top{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+button{font:700 15px/1 "Zen Kaku Gothic New",sans-serif;color:#fff;background:var(--glass);border:0;min-height:44px;padding:0 16px;cursor:pointer;touch-action:none}button:hover{background:rgba(20,60,100,.75)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.scr{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:28px clamp(22px,6vw,84px);background:linear-gradient(90deg,rgba(7,24,50,.78),rgba(7,24,50,.35) 48%,transparent 75%)}
+h1,h2{margin:0;font-weight:900;font-size:clamp(34px,6.2vw,74px);line-height:1.05;font-style:italic;text-shadow:0 3px 22px rgba(5,20,45,.5)}h2{font-size:clamp(32px,5vw,54px)}.scr p{margin:14px 0 22px;max-width:30em;font-weight:700}
+.go{background:var(--hot);font-size:20px;font-weight:900;min-height:58px;padding:0 44px;transform:skewX(-12deg)}.go:hover{background:#ff7354}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:26px 0 0;font-size:15px;max-width:480px}dt{font-weight:900;color:var(--ice)}dd{margin:0}
+#touch{position:fixed;inset:0}#stick{position:absolute;left:0;top:18%;bottom:0;width:48%}#knob{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none}#knob i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.7)}
+#pad{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:128px;display:grid;grid-template-columns:repeat(2,76px);gap:10px}#pad button{height:76px;border-radius:50%;padding:0;background:rgba(9,26,48,.42);border:2px solid rgba(255,255,255,.5)}#pad .f{background:rgba(255,86,54,.6)}
+#load{background:#17375f}#time{text-align:center;font-weight:800;font-size:24px;line-height:1.2}#time.hot{color:#ffb09c}#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 150px 30px #c4160c}
+.o{margin-top:14px}#star{font-size:44px;line-height:1.3;color:#ffd257}#sel{background:rgba(7,24,50,.62)}#sel h2{font-size:clamp(28px,4vw,44px)}#sel>*{width:100%;max-width:1080px;margin-inline:auto}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px auto}.card{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;padding:14px 16px;line-height:1.35;touch-action:pan-y}.card b{font-size:20px;font-weight:900}.card span{font-size:14px;font-weight:500}.card em{font-style:normal;color:#ffd257;font-size:17px;margin-top:auto}
+#diffs{display:flex}[aria-pressed=true],[aria-pressed=true]:hover{background:#fff;color:#0c2b50}.card[aria-pressed=true] em{color:#b34700}
+@media(max-width:700px){#score{font-size:28px}#combo{margin-top:30px}#stat{width:160px;font-size:13px}#wave{padding-top:46px}.top button{padding:0 12px}}
+@media(max-height:520px){.scr{justify-content:flex-start}dl{margin-top:14px}#pad{bottom:104px;grid-template-columns:repeat(4,64px)}#pad button{height:64px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas><canvas id="hud"></canvas><div id="hurt"></div>
+<div id="ui" hidden>
+  <div id="score" class="n">0</div><div id="combo" class="n"></div>
+  <div id="wave" class="n"></div><div id="time" class="n"></div><div id="boss" hidden><div class="bar"><i></i></div></div>
+  <div id="msg"></div><div id="warn" hidden><span>ミサイル接近 ― ロール回避</span></div>
+  <div id="stat"><div class="r"><span>機体</span><span class="n" id="hpn">100</span></div><div class="bar" id="hp"><i></i></div><div class="r"><span>ブースト</span></div><div class="bar" id="bst"><i></i></div><div class="r"><span>ミサイル</span></div><div id="pips"></div></div>
+  <div class="top"><button id="bView" title="視点切替 (V)">3人称</button><button id="bPause">一時停止</button></div>
+</div>
+<div id="touch" hidden><div id="stick"></div><div id="knob" hidden><i></i></div><div id="pad"><button data-k="boost">加速</button><button data-k="msl">ミサイル</button><button data-k="roll">ロール</button><button class="f" data-k="gun">機関砲</button></div></div>
+<div class="scr" id="title" hidden>
+  <h1>アズール・<br>ヴァンガード</h1><p>ミッションを選んで出撃し、群島の空を守れ。</p>
+  <div class="row"><button class="go" id="toSel">ミッションを選ぶ</button></div><div class="row o"><button id="tEasy"></button><button id="tView">視点：3人称</button><button id="tQ"></button><span class="n" id="best"></span></div>
+  <dl id="keys"><dt>マウス / WASD</dt><dd>旋回・上昇・下降</dd><dt>左クリック / Space</dt><dd>機関砲</dd><dt>右クリック / F</dt><dd>誘導ミサイル（敵を正面にとらえてロック）</dd><dt>V</dt><dd>1人称と3人称の切り替え</dd><dt>Shift / X</dt><dd>加速 / 減速</dd><dt>Q / E</dt><dd>バレルロール（弾とミサイルを回避）</dd><dt>C 長押し</dt><dd>後ろを見る</dd><dt>P・M・I</dt><dd>一時停止・消音・上下反転</dd></dl>
+</div>
+<div class="scr" id="sel" hidden><h2>ミッション選択</h2><div id="cards"></div>
+  <div class="row"><strong>難易度</strong><div id="diffs"></div><span id="dnote"></span></div><div class="row o"><button class="go" id="start">出撃する</button><button id="back">戻る</button><span>★は残り体力で決まります</span></div></div>
+<div class="scr" id="panel" hidden><h2 id="pt"></h2><div id="star"></div><p id="pp"></p><div class="row"><button class="go" id="again"></button><button id="retry">やり直す</button><button id="quit">ミッション選択</button></div></div>
+<div class="scr" id="load"><h2>空域を生成中</h2><p id="lt">島と雲を作っています。数秒お待ちください。</p></div>
+<script>addEventListener('error',e=>{const l=document.getElementById('load');if(!l.hidden)document.getElementById('lt').textContent='読み込みに失敗しました。通信状態を確かめて再読み込みしてください。'+(e.message?'（'+e.message+'）':'')},true)</script>
+<script type="module" src="js/game.js"></script>
+</body></html>
